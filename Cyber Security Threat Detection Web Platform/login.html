@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - Cyber Security</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="card login-card">
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email" class="input-3d">
+    <input type="password" id="loginPassword" placeholder="Password" class="input-3d">
+
+    <button onclick="login()" class="btn-3d">Login</button>
+
+    <p>Don't have account? <a href="signup.html">Signup</a></p>
+   <center> <a href="./user.html">Skip</a></center>
+
+    <div id="message"></div>
+  </div>
+
+<script>
+function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+  const message = document.getElementById("message");
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const validUser = users.find(user => user.email === email && user.password === password);
+
+  if (!validUser) {
+    message.innerHTML = "Invalid Email or Password";
+    return;
+  }
+
+  localStorage.setItem("loggedInUser", JSON.stringify(validUser));
+
+  message.innerHTML = "Login successful!";
+  setTimeout(() => {
+    window.location.href = "user.html";
+  }, 1000);
+}
+</script>
+
+</body>
+</html>

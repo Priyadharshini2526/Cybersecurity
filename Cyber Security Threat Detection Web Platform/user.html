@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber Security Threat Detection Web Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h2>Cyber Security Threat Detection Web Platform</h2>
+
+    <a href="./Safewebsite.html"><button class="btn-3d">Safe Website</button></a><br><br>
+    <a href="./Unsafewebsite.html"><button class="btn-3d">Unsafe Website</button></a><br><br>
+    <div class="input-group">
+      <input id="url" class="input-3d" placeholder="Enter website URL (https://example.com)">
+      <button id="checkBtn" class="btn-3d">Check Website</button>
+    </div>
+
+    <div id="output" class="result-box"></div>
+
+    <h3 class="table-title">Checked Websites</h3>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Website</th>
+            <th>Status</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/user.js"></script>
+</body>
+</html>
